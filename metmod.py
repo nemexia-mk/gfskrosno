@@ -70,8 +70,13 @@ def parse_day(html, target):
                and tr.find('td').get_text(strip=True) == target.isoformat()]
     if len(matches) != 1 or len(matches[0]) != len(heads):
         raise ValueError(f'Brak jednoznacznego, pełnego wiersza dla {target}')
-    values = {dest: number(matches[0][src].get_text(' ', strip=True), *FIELDS[dest][1:])
-              for dest, src in mapping.items()}
+    values = {}
+    for dest, src in mapping.items():
+        raw = matches[0][src].get_text(' ', strip=True)
+        # W archiwum głębokość pokrywy jest zapisywana w pełnych centymetrach.
+        if dest == 12 and normal(raw) == 'śl.':
+            raw = '0'
+        values[dest] = number(raw, *FIELDS[dest][1:])
     if any(values[k] == '' for k in (5, 6, 7)):
         raise ValueError('Niekompletna temperatura')
     tx, tn, tm = (Decimal(values[k].replace(',', '.')) for k in (5, 6, 7))

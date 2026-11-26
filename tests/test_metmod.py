@@ -91,6 +91,12 @@ class MetmodTests(unittest.TestCase):
         self.assertEqual(values[12], '')
         self.assertNotIn(50, values)
         self.assertEqual(values[16], '6,2')
+    def test_trace_snow_keeps_the_day_and_its_measured_precipitation(self):
+        page = html().replace('<td>0.0</td><td>-</td>', '<td>1.8</td><td>śl.</td>')
+        values = m.parse_day(page, DAY)
+        self.assertEqual(values[9], '1,8')
+        self.assertEqual(values[12], '0')
+        self.assertEqual(values[50], '0')
     def test_wrong_day_rejected(self):
         with self.assertRaises(ValueError): m.parse_day(html(), date(2026,10,19))
     def test_changed_header_rejected(self):
