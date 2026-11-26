@@ -6,7 +6,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/metmod.yml']
+    paths:
+      - '.github/workflows/metmod.yml'
+      - 'metmod.py'
+      - 'tests/test_metmod.py'
 
 concurrency:
   group: metmod-zbiorczy-csv
